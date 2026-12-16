@@ -1,0 +1,30 @@
+{
+  "name": "Sam Example",
+  "filePrefix": "Example_Sam",
+  "contactPattern": "sam@example\\.com",
+  "letterClose": "I would welcome a conversation.",
+  "experienceKeywords": [
+    "HIPAA"
+  ],
+  "bannedPhrases": [
+    "leveraging",
+    "utilizing",
+    "robust",
+    "seamless",
+    "proactive",
+    "world-class",
+    "results-driven",
+    "adept at",
+    "proven track record"
+  ],
+  "reviewPhrases": [
+    "the people",
+    "those who",
+    "anyone who",
+    "in front of"
+  ],
+  "resumeWordRange": [
+    250,
+    1400
+  ]
+}

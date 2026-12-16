@@ -1,0 +1,4 @@
+build/node_modules/
+crm.json
+*.pdf
+__pycache__/

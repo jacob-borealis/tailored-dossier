@@ -1,0 +1,27 @@
+{
+  "company": {"name": "Harbor Analytics", "website": "https://example.com"},
+  "posting": {
+    "title": "Director, Data Platform",
+    "url": "https://boards.example.com/harbor-analytics/jobs/1001",
+    "workSetup": "REMOTE",
+    "location": "Remote - United States",
+    "payMin": 165000,
+    "payMax": 205000,
+    "currency": "USD",
+    "targetBase": 190000,
+    "targetOte": 190000,
+    "status": "FOUND",
+    "foundOn": "2026-01-15"
+  },
+  "documents": {
+    "jobDescription": "posting.md",
+    "resume": "Resume_Draft_Harbor_Analytics_Director_Data_Platform.md",
+    "coverLetter": "Cover_Letter_Draft_Harbor_Analytics_Director_Data_Platform.md",
+    "skills": "Harbor_Analytics_Application_Skills.md",
+    "files": [
+      "Example_Sam_Resume_Harbor_Analytics_Director_Data_Platform.docx",
+      "Example_Sam_Cover_Letter_Harbor_Analytics_Director_Data_Platform.docx",
+      "Example_Sam_Resume_Cover_Harbor_Analytics_Director_Data_Platform.docx"
+    ]
+  }
+}

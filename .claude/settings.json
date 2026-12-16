@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 tools/crm_sync.py:*)",
+      "Bash(node build/build_docx.js:*)",
+      "Bash(python3 build/check_docx.py:*)",
+      "WebFetch(domain:boards.greenhouse.io)",
+      "WebFetch(domain:job-boards.greenhouse.io)"
+    ],
+    "deny": [
+      "Bash(sudo *)",
+      "Bash(ssh *)",
+      "Bash(curl *)",
+      "Bash(wget *)"
+    ]
+  }
+}

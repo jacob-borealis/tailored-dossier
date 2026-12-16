@@ -1,0 +1,6 @@
+{
+  "name": "resume-build",
+  "private": true,
+  "description": "Builds resume and cover letter DOCX files from approved Markdown drafts",
+  "dependencies": { "docx": "^9.16.2" }
+}
