@@ -44,6 +44,12 @@ soffice --headless --convert-to pdf --outdir /tmp/pdf applications/harbor-analyt
 python3 build/check_docx.py applications/harbor-analytics/director-data-platform /tmp/pdf
 ```
 
+## Checks
+
+Every pull request runs `tools/check_public.py`, which fails if any text (Word files included) matches a private
+list of names, domains and employers kept outside the repository, and the tests. Nothing identifying the real
+person behind the template can be merged.
+
 ## Read in this order
 
 1. [docs/01-architecture.md](docs/01-architecture.md): the parts and how they connect

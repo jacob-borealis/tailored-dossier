@@ -1,0 +1,29 @@
+# On every pull request and every push to main: the identifying-text check and the tests. Runs on the owner's
+# public-check runner (homelab D82): a throwaway python:3.13-bookworm container with no secrets but the ones named
+# here. DENY_PATTERNS is a Forgejo Actions secret (one regex per line): the real names, domain and employers that
+# must never appear in this repository. On GitHub (a push mirror) this folder is inert.
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: public-check
+    steps:
+      - name: Check out the commit under test
+        run: |
+          set -eu
+          git init -q src
+          git -C src -c http.extraheader="Authorization: token ${{ github.token }}" fetch -q --depth 1 \
+            "${{ github.server_url }}/${{ github.repository }}.git" "$GITHUB_SHA"
+          git -C src checkout -q FETCH_HEAD
+          git -C src log --oneline -1
+      - name: No identifying text
+        env:
+          DENY_PATTERNS: ${{ secrets.DENY_PATTERNS }}
+        run: cd src && python3 tools/check_public.py
+      - name: Tests
+        run: cd src && python3 -m unittest discover -s tools/tests
