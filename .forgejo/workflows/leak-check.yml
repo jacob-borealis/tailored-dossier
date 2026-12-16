@@ -1,0 +1,39 @@
+# Refuses identifying text: in the files and in every commit's author, committer and message. DENY_PATTERNS is
+# a Forgejo Actions secret (one regex per line), never in this repository.
+#
+# A pull request's run uses pull_request_target, because Forgejo withholds secrets from runs of pull requests
+# pushed by AGit or from a fork. pull_request_target runs this file and tools/check_public.py as they are on
+# main, never the pull request's versions, and only reads the pull request's files and history as data: no code
+# from the pull request runs while the secret is present. A change to this file or to the check therefore takes
+# effect only after it is merged. After a push to main the same check runs on main itself.
+name: leak-check
+
+on:
+  pull_request_target:
+  push:
+    branches: [main]
+
+jobs:
+  leak-check:
+    runs-on: public-check
+    steps:
+      - name: Fetch the check from main, and the commits to check
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -eu
+          url="${{ github.server_url }}/${{ github.repository }}.git"
+          auth="http.extraheader=Authorization: token ${{ github.token }}"
+          git init -q tool
+          git -C tool -c "$auth" fetch -q --depth 1 "$url" "$GITHUB_SHA"
+          git -C tool checkout -q FETCH_HEAD
+          git init -q src
+          # The whole history, not one commit: every commit's author, committer and message are checked.
+          if [ -n "$PR" ]; then ref="refs/pull/$PR/head"; else ref="$GITHUB_SHA"; fi
+          git -C src -c "$auth" fetch -q "$url" "$ref"
+          git -C src checkout -q FETCH_HEAD
+          echo "check from $(git -C tool log --oneline -1); checking $(git -C src log --oneline -1)"
+      - name: No identifying text
+        env:
+          DENY_PATTERNS: ${{ secrets.DENY_PATTERNS }}
+        run: cd src && python3 ../tool/tools/check_public.py

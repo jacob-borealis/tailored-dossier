@@ -46,9 +46,10 @@ python3 build/check_docx.py applications/harbor-analytics/director-data-platform
 
 ## Checks
 
-Every pull request runs `tools/check_public.py`, which fails if any text (Word files included) matches a private
-list of names, domains and employers kept outside the repository, and the tests. Nothing identifying the real
-person behind the template can be merged.
+Every pull request runs `tools/check_public.py` (`.forgejo/workflows/leak-check.yml`, the version on `main`), which fails if any text (Word files included) matches a private
+list of names, domains and employers kept outside the repository, or if any commit's author, committer or
+message does, or if a commit carries an address other than the owner's public no-reply one; and the tests.
+Nothing identifying the real person behind the template can be merged.
 
 ## Read in this order
 
